@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Injury Analytics Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="header-content">
+      <h1>FOOTBALL INJURY IMPACT DASHBOARD</h1>
+    </div>
+    <div class="system-status" id="systemStatus">Initializing System...</div>
+  </header>
+
+  <section class="filter-panel">
+    <div class="filter-group">
+      <label for="positionFilter">Position:</label>
+      <select id="positionFilter" class="filter-input">
+        <option value="">All Positions</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="teamFilter">Team:</label>
+      <select id="teamFilter" class="filter-input">
+        <option value="">All Teams</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="seasonFilter">Season:</label>
+      <select id="seasonFilter" class="filter-input">
+        <option value="">All Seasons</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="ageFilter">Age Range:</label>
+      <select id="ageFilter" class="filter-input">
+        <option value="">All Ages</option>
+        <option value="18-25">18-25</option>
+        <option value="26-30">26-30</option>
+        <option value="31-40">31-40</option>
+      </select>
+    </div>
+    <button id="resetFilters" class="filter-reset">Reset Filters</button>
+  </section>
+
+  <main class="grid-container" id="mainDashboard" style="visibility: hidden;">
+    
+    <section class="kpi-section">
+      <div class="kpi-card accent-blue">
+        <div class="kpi-icon">🩹</div>
+        <div class="kpi-content">
+          <div class="kpi-label">Most Prevalent Injury</div>
+          <div class="kpi-value" id="valCommon">-</div>
+          <div class="kpi-sub">Total Cases: <span id="valCommonCount">0</span></div>
+        </div>
+      </div>
+      <div class="kpi-card accent-cyan">
+        <div class="kpi-icon">⏱️</div>
+        <div class="kpi-content">
+          <div class="kpi-label">Avg. Recovery Time</div>
+          <div class="kpi-value"><span id="valRecovery">-</span> <small>days</small></div>
+          <div class="kpi-sub">Top 5 injury types</div>
+        </div>
+      </div>
+      <div class="kpi-card accent-red">
+        <div class="kpi-icon">📉</div>
+        <div class="kpi-content">
+          <div class="kpi-label">Highest Impact</div>
+          <div class="kpi-value" id="valImpact">-</div>
+          <div class="kpi-sub">Performance Drop: <span id="valImpactScore">0.0</span></div>
+        </div>
+      </div>
+      <div class="kpi-card accent-green">
+        <div class="kpi-icon">⭐</div>
+        <div class="kpi-content">
+          <div class="kpi-label">Avg. Player Rating</div>
+          <div class="kpi-value" id="valRating">-</div>
+          <div class="kpi-sub">Post-return match avg</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chart-panel span-2">
+      <header class="panel-header">
+        <h2>PREVALENCE VS. RECOVERY PERIOD</h2>
+      </header>
+      <div id="chartPrevalence" class="chart-canvas"></div>
+    </div>
+
+    <div class="chart-panel">
+      <header class="panel-header">
+        <h2>INJURY DISTRIBUTION SHARE</h2>
+      </header>
+      <div id="chartDonut" class="chart-canvas"></div>
+    </div>
+
+    <div class="chart-panel">
+      <header class="panel-header">
+        <h2>TEAM GOAL DIFFERENCE IMPACT</h2>
+      </header>
+      <div id="chartGD" class="chart-canvas"></div>
+    </div>
+
+    <div class="chart-panel">
+      <header class="panel-header">
+        <h2>INDIVIDUAL PLAYER RATING IMPACT</h2>
+      </header>
+      <div id="chartRating" class="chart-canvas"></div>
+    </div>
+
+    <div class="chart-panel">
+      <header class="panel-header">
+        <h2>INJURY PROFILE BY PLAYER QUALITY (FIFA)</h2>
+      </header>
+      <div id="chartFIFA" class="chart-canvas"></div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
